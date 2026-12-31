@@ -2,7 +2,7 @@
 
 A phone-first web app that shows how much money you've kept by not gambling.
 
-> This is a personal project, not medical care or treatment. If gambling is causing you harm, free help is available in the US by calling or texting **1-800-MY-RESET**, the [National Problem Gambling Helpline](https://www.ncpgambling.org/help-treatment/).
+> This is a personal side project I built for fun. It's free, isn't monetized, and isn't medical care or treatment. If gambling is causing you harm, free help is available in the US by calling or texting **1-800-MY-RESET**, the [National Problem Gambling Helpline](https://www.ncpgambling.org/help-treatment/).
 
 **[Open the live app](https://jhyunpark05.github.io/Savings-app/)** (best on a phone)
 
