@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const APP_VERSION = '1.13';
+const APP_VERSION = '1.14';
 
 /* ------------------------------------------------------------------ */
 /* Storage (IndexedDB)                                                 */
@@ -179,23 +179,23 @@ function svgEl(name, attrs) {
 
 const PEP_TALKS = [
   "The house always wins. Today, you're the house.",
-  "Your bookie misses you. Leave him on read.",
-  "Parlays are just sad math with extra steps.",
-  "Small wins stack. Unlike your 12-leg parlay.",
+  "The betting app can wait. You've got better plans.",
+  "Skipping a parlay is a win you can count on.",
+  "Small wins stack up. This is one of them.",
   "Nobody has ever said \u201cso glad I chased that loss.\u201d",
-  "Proud of you. Still judging you a little. Mostly proud.",
+  "Proud of you. Showing up counts.",
   "Rough day? Log the urge. That still counts as a win.",
   "Being bored is free. Being bored on a betting app is not.",
   "Your future self says thanks for skipping that bet.",
-  "The slot machine doesn't love you back. This app kind of does.",
-  "You're not unlucky. You're just early to being better.",
-  "Progress isn't a straight line. Neither was your betting record.",
+  "You deserve good things that don't depend on luck.",
+  "Every day is a chance to start fresh.",
+  "Progress isn't a straight line, and that's okay.",
   "Every dollar you don't bet stays yours. Wild concept, right?",
   "\u201cJust one bet\u201d has never once been just one bet.",
   "Slipped up? Log it honestly. That's what people who get better do.",
   "The odds were never in your favor. Your savings account is.",
-  "Breathe. Walk. Drink some water. Then gloat about your total.",
-  "You beat the urge yesterday. Defend the title today.",
+  "Breathe. Walk. Drink some water. Then take a look at your total.",
+  "Whatever yesterday looked like, today is yours.",
 ];
 
 let pepIndex = 0;
@@ -224,7 +224,7 @@ function renderHome() {
   const hour = new Date().getHours();
   const part = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
   $('app-version').textContent = `Version ${APP_VERSION}`;
-  $('greeting').textContent = `Good ${part}, degenerate.`;
+  $('greeting').textContent = `Good ${part}.`;
   if (!$('pep-text').textContent) showPep(dayOfYear());
 
   renderTotal();
@@ -714,12 +714,12 @@ async function saveEntry(event) {
     showToast(`Won ${formatMoney(entry.profitCents)}. Walk away while you're ahead.`);
   } else if (entry.type === 'gambled') {
     showCelebration({
-      emoji: '😞',
+      emoji: '🌱',
       amount: `−${formatMoney(cents)}`,
-      message: 'fail... do better',
+      message: 'Thanks for being honest. Tomorrow is a fresh start.',
       kind: 'lost',
-      rain: ['💸'],
-      mood: 'sad',
+      rain: ['🌱', '✨'],
+      mood: '',
       button: 'Got it',
     });
   } else if (!celebrateIfMilestone(before, savedCents())) {
@@ -900,7 +900,7 @@ async function saveWon(event) {
   showCelebration({
     emoji: '👍',
     amount: `+${formatMoney(profit)}`,
-    message: 'whew... nice job',
+    message: 'Logged. A good moment to stop.',
     kind: 'won',
     rain: ['👍', '💵', '✨'],
     button: 'Nice',
@@ -923,7 +923,7 @@ function celebrateIfMilestone(before, after) {
     showCelebration({
       emoji: '🤑',
       amount: `${formatMoney(big * BIG_STEP)} saved!`,
-      message: 'Wow, good job, you are really doing better!',
+      message: "Wow, look how far you've come!",
       rain: ['💵', '💰', '💸', '💵'],
     });
     return true;
@@ -933,7 +933,7 @@ function celebrateIfMilestone(before, after) {
     showCelebration({
       emoji: '😄',
       amount: `${formatMoney(small * SMALL_STEP)} saved!`,
-      message: "Good job, you're less of a degenerate!",
+      message: "Good job! Your progress is adding up.",
       rain: ['😄', '🎉', '⭐'],
     });
     return true;
@@ -941,11 +941,10 @@ function celebrateIfMilestone(before, after) {
   const half = Math.floor(after / HALF_STEP);
   if (half > Math.floor(before / HALF_STEP)) {
     showCelebration({
-      emoji: '😤',
+      emoji: '💪',
       amount: `${formatMoney(half * HALF_STEP)} saved!`,
-      message: "OMG keep going, I'm almost there!",
-      rain: ['💪', '😤', '💦'],
-      strain: true,
+      message: "Great start. Keep going!",
+      rain: ['💪', '🎉', '⭐'],
     });
     return true;
   }
@@ -1009,7 +1008,7 @@ const READINGS = {
   daily: [
     "You don't have to win the whole war tonight. You just have to notice today, honestly. Look at the numbers below without flinching. They're not a grade, they're a mirror.",
     "Every urge you sat through today was a rep. Nobody claps for reps, but that's how strength gets built. Take a minute and give yourself the clap.",
-    "Some days the money stays put and some days it doesn't. Either way you're here, looking at it, which is more than the old you would have done.",
+    "Some days the money stays put and some days it doesn't. Either way you're here, looking at it, and that takes courage.",
     "The sportsbook spent millions designing the feeling of \u201cjust one more.\u201d You're spending one quiet minute undoing it. Fair fight.",
     "Gratitude is cheap and it works. Name one thing today that went right, even if it's tiny, even if it's just that you opened this.",
     "If today went sideways, be curious, not cruel. What was going on right before? Tired, bored, stressed, celebrating? That's the stuff worth writing down.",
