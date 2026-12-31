@@ -43,7 +43,7 @@ Entries stay in your own browser. There is no account, server, analytics or thir
 | A 15-minute countdown for urges | Puts time between the urge and the bet | No alert at the end, because that needs a server |
 | Losses can be logged without hiding | A tracker only helps if it's honest | It relies on people telling the truth |
 | Entries stay on the device | Gambling history is sensitive | No sync, so you have to make backups |
-| Dry humor in the messages | Sounds like a friend, not a clinic | It won't suit everyone |
+| Kind, plain messages, even after a loss | Meant to make honest logging feel safe | Less personality than the joking tone of early versions |
 
 ### Background research
 
