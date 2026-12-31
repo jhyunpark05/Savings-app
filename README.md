@@ -1,65 +1,46 @@
-# Savings Tracker — v1
+# Savings Tracker
 
-A private app that shows how much you've kept by not gambling.
-Your entries are stored **only on your iPhone**. Nothing is sent anywhere unless you back it up.
+A phone-first web app that shows how much money you've kept by not gambling.
 
-## What's in this folder
+**[Open the live app](https://jhyunpark05.github.io/Savings-app/)** (best on a phone)
 
-| File | What it does |
-|---|---|
-| `index.html` | The screens (Home, Add savings, Log an urge, Sweat the urge, I placed a bet, I spent money, You won, Devotional, Diary, Your data) |
-| `styles.css` | The look: lilac-mist background, dark scoreboard total, built-in iPhone fonts |
-| `app.js` | Saving entries, the total, the chart, backup and restore |
-| `sw.js` | Lets the app open without internet |
-| `manifest.webmanifest` + `icons/` | The Home Screen name and icon |
-| `_headers` | Security settings for Cloudflare (blocks outside scripts, framing, tracking) |
-| `robots.txt` | Asks search engines not to list your app |
+| Home | Activity | Log an urge |
+|---|---|---|
+| ![Home screen with the running total](docs/home.png) | ![Activity screen with the savings chart](docs/activity.png) | ![Log an urge screen](docs/urge.png) |
 
-## Put it online (Cloudflare Pages, free, ~10 minutes)
+*Screenshots use made-up sample data.*
 
-1. Unzip the download so you have a folder called `savings-app`.
-2. Go to **dash.cloudflare.com** and create a free account.
-3. Open **Workers & Pages** → **Create** → choose **Pages** → **Upload assets** (direct upload).
-4. Name the project (e.g. `jay-savings`). This becomes your address: `jay-savings.pages.dev`.
-5. Drag the **contents** of the `savings-app` folder into the upload box → **Deploy**.
-6. Open the address it gives you to check it loads.
+## What it does
 
-Cloudflare's screens change from time to time. If they don't match these steps, describe what you see and I'll guide you.
+- **Running total** of money kept, with a net view that subtracts losses
+- **Log an urge**, then "sweat it out" with a 15-minute countdown
+- **Weekly chart** of money saved against money gambled
+- **Daily and weekly reflections**, saved in a diary
+- **Backup and restore** using a file you control
 
-## Install on your iPhone
+## Privacy
 
-1. Open your address in **Safari**.
-2. Tap **Share** (square with an up arrow) → **Add to Home Screen** → **Add**.
-3. From now on, **only open it from the Home Screen icon**. (Safari tabs keep a separate copy and may clear it after 7 days unused.)
+Entries stay in your own browser. There is no account, server, analytics or third-party script. Anyone who opens the link starts with an empty app and can't see anyone else's entries.
 
-## Backups
+## How it's built
 
-- Tap the download icon (top right) → **Back up now** → choose **Gmail** → send to yourself.
-- The app reminds you after 7 days. A weekly iPhone Reminder helps too.
-- To restore: save the file from your email to Files, then **Import a backup file**.
+- Plain HTML, CSS and JavaScript, with no frameworks or build step
+- IndexedDB for on-device storage
+- Service worker and web manifest, so it installs to the Home Screen and works offline
+- Hand-drawn SVG chart, with no chart library
+- Strict Content Security Policy that blocks outside scripts
+- Hosted on GitHub Pages
 
-## Layout
+## Run it yourself
 
-Three tabs at the bottom: **Home** (total, buttons, pep talk, open bets, and Backup & restore + version at the bottom), **Activity** (chart, recent entries) and **Diary** (devotionals). `…/#/activity` opens Activity.
+Download the code, then run this in its folder:
 
-## Devotionals & diary
+```
+python3 -m http.server 8000
+```
 
-- A **daily devotional** is ready every night at **9 PM** (your phone's time), and a **weekly** one at 9 PM on **Sunday**.
-- Each shows what you kept and lost in that period, a short reading, a mood check, and a few questions. Answers are saved in the **Diary** tab.
-- The app can't send notifications on its own (that would need a server). Instead, the devotional opens automatically the first time you open the app after 9 PM. For the nudge, add two repeating iPhone Reminders: "Daily devotional" at 9 PM daily and "Weekly devotional" at 9 PM on Sundays.
-- Diary entries are included in backups.
+Open `http://localhost:8000`.
 
-## Shortcuts
+## Install on iPhone
 
-- `https://YOUR-ADDRESS.pages.dev/#/urge` opens "Log an urge" directly.
-- `https://YOUR-ADDRESS.pages.dev/#/add` opens "Add savings" directly.
-- `https://YOUR-ADDRESS.pages.dev/#/gambled` opens "I placed a bet" directly.
-- `https://YOUR-ADDRESS.pages.dev/#/spent` opens "I spent money" directly.
-
-- `…/#/diary` opens the Diary; `…/#/reflect/daily` and `…/#/reflect/weekly` open a devotional.
-
-These work in the iPhone Shortcuts app (e.g. a "Log an urge" Siri shortcut).
-
-## Updating the app later
-
-Upload the new files to the same Cloudflare project (**Create new deployment**). Your entries are not affected; they live on your phone, not on Cloudflare.
+Open the live app in Safari, tap **Share**, then **Add to Home Screen**. Always open it from that icon, because Safari tabs keep a separate copy of your data.
